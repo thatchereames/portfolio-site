@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { playfair, newsCycle } from '@/app/ui/fonts';
 import './globals.css';
 import { Nav, MobileNav } from './ui/navigation/nav';
+import PaperOverlay from './ui/navigation/overlay';
 
 export const metadata: Metadata = {
   title: "Thatcher's Portfolio",
@@ -24,8 +25,8 @@ export default function RootLayout({
           <Nav />
         </header>
 
-        {/* Mobile Navigation Button */}
-        <div className='md:hidden absolute top-6 inset-x-0 z-50 flex justify-end px-6 sm:px-8 pointer-events-none'>
+        {/* Mobile Navigation Button (no z-index here: MobileNav layers itself above lifted materials) */}
+        <div className='md:hidden absolute top-6 inset-x-0 flex justify-end px-6 sm:px-8 pointer-events-none'>
           <div className='pointer-events-auto'>
             <MobileNav />
           </div>
@@ -34,6 +35,8 @@ export default function RootLayout({
         <main className='w-full'>
           {children}
         </main>
+
+        {/* <PaperOverlay /> */}
       </body>
     </html>
   );
