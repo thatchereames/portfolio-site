@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { playfair } from '@/app/ui/fonts';
+import { Texture } from '@/app/ui/paper/texture';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -86,7 +87,12 @@ export function MobileNav() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close Menu' : 'Open Menu'}
-        className={`${playfair.className} sketchy-border bg-transparent flex items-center justify-center text-xl sm:text-2xl font-semibold tracking-wide text-[#181514] px-7 py-2.5 sm:px-8 sm:py-3 transition-transform active:scale-95 cursor-pointer relative z-50`}
+        className={`${playfair.className} sketchy-border bg-transparent flex items-center justify-center text-xl sm:text-2xl font-semibold tracking-wide text-[#181514] px-7 py-2.5 sm:px-8 sm:py-3 transition-transform active:scale-95 cursor-pointer ${
+          // Closed: drawn on the page, under the paper overlay (z-50).
+          // Open: pinned to the viewport above the menu sheet (z-70), so
+          // "Close" stays reachable even after the page was scrolled.
+          isOpen ? 'fixed top-6 right-6 sm:right-8 z-80' : 'relative z-45'
+        }`}
       >
         <AnimatePresence mode='wait' initial={false}>
           <motion.span
@@ -118,8 +124,10 @@ export function MobileNav() {
               backgroundSize: '48px 48px',
               backgroundPosition: `center ${bgOffsetY}px`,
             }}
-            className='fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#b0b0ad] text-[#181514] px-6'
+            className='fixed inset-0 z-70 isolate flex flex-col items-center justify-center bg-[#b0b0ad] text-[#181514] px-6'
           >
+            {/* Sits above lifted materials, so it carries its own paper mask. */}
+            <Texture variant='paper' />
             <motion.nav
               initial='closed'
               animate='open'
