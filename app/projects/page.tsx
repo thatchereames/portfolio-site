@@ -23,7 +23,7 @@ const projects: Project[] = [
       'Organized using Agile Methodologies',
       'TypeScript with Konva visuals',
       'JSON/local-storage persistence',
-      'Structured for future database integration',
+      'Played by 15+ people outside the class',
     ],
     photo: { src: '/mojodojo.webp', alt: 'Mojo Dojo Multiply Screenshot' },
     sticker: 'trophy',
@@ -36,14 +36,28 @@ const projects: Project[] = [
       { label: 'Hosted Site', href: 'https://thatchereames.com/' },
     ],
     points: [
-      'Next.js Framework website',
-      'Coded in React',
+      'Rebuilt from Ruby on Rails to Next.js',
+      'Coded in React and TypeScript',
       'Utilizes Motion library',
       'Hosted using AWS Amplify',
     ],
     photo: { src: '/portfolio.webp', alt: 'Portfolio Site Screenshot' },
     sticker: 'nib',
     tape: 'sage',
+  },
+];
+
+// Projects without a photo or public link.
+const builds: { name: string; detail: string; tape: TapeColor }[] = [
+  {
+    name: 'Custom Unix Shell',
+    detail: 'A shell written in C with process management, built-in commands, batch mode and history.',
+    tape: 'blue',
+  },
+  {
+    name: 'Self-Hosted Dev Server',
+    detail: 'A headless Ubuntu machine set up with systemd, SSH keys, port forwarding and dynamic DNS.',
+    tape: 'rose',
   },
 ];
 
@@ -116,6 +130,22 @@ export default function Projects() {
             </div>
           );
         })}
+      </div>
+
+      <div className='mt-20 sm:mt-24 grid gap-12 md:grid-cols-2'>
+        {builds.map((b, idx) => (
+          <Paper
+            key={b.name}
+            as='article'
+            variant='graph'
+            className={idx % 2 ? 'rotate-1' : '-rotate-1'}
+            sheetClassName='h-full px-5 pt-8 pb-7 sm:px-7'
+            attachments={<Tape color={b.tape} />}
+          >
+            <h2 className={`${playfair.className} mb-2 text-2xl sm:text-3xl font-semibold text-[#171a21]`}>{b.name}</h2>
+            <p className='text-lg md:text-xl font-medium leading-relaxed text-[#141111]/90'>{b.detail}</p>
+          </Paper>
+        ))}
       </div>
     </PageShell>
   );
