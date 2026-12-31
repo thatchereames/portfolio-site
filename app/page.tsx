@@ -1,26 +1,45 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { signature, newsCycle, playfair } from '@/app/ui/fonts';
-import { Sketch } from '@/app/ui/paper/sketch';
+import { Sketch, type SketchName } from '@/app/ui/paper/sketch';
 import { Paper, Photo, Sticker, Tape } from '@/app/ui/paper/materials';
 
 /*
  * Scroll-free landing page, laid out as a desk:
  *   row 1  space for the nav
  *   row 2  name + portrait (sized by viewport height so it always fits)
- *   row 3  desk: ink drawn on the page, a "currently" card, a taped photo
+ *   row 3  desk: to-do scrap, "currently" card, flowchart, taped photo
+ *
+ * Doodles are drawn straight on the page in the margins around row 2.
  *
  * The desk pieces are staggered with translate (which doesn't take up
  * layout height) so the page stays scroll-free. Sketches go on the page or
  * on paper, never on stickers.
  */
+// Positions are relative to the name + portrait row.
+const doodles: { name: SketchName; className: string }[] = [
+  { name: 'integral', className: 'hidden md:block left-[2%] top-[8%] xl:left-[4%] xl:top-[5%] -rotate-6' },
+  { name: 'tree', className: 'hidden lg:block left-0 xl:left-[3%] top-[62%] rotate-3' },
+  { name: 'shoe', className: 'hidden md:block [@media(height<42rem)]:hidden left-[30%] lg:left-[42%] bottom-[6%] lg:bottom-[12%] xl:bottom-[5%] -rotate-6' },
+  { name: 'python', className: 'right-0 top-[28%] md:hidden lg:block lg:top-[32%] xl:right-[3%] xl:top-[27%] -rotate-6' },
+];
+
 export default function Home() {
   return (
     <div className='home-ink scrolless relative h-dvh w-full overflow-hidden grid grid-rows-[auto_minmax(0,1fr)_auto] px-4 sm:px-6 md:px-10 lg:px-14 pb-6 sm:pb-8 md:pb-10'>
       <div aria-hidden='true' className='h-24 lg:h-28' />
 
       {/* Name + portrait */}
-      <section className='min-h-0 flex flex-col-reverse md:flex-row items-center justify-center gap-1 sm:gap-3 md:gap-4 lg:gap-10'>
+      <section className='relative min-h-0 flex flex-col-reverse md:flex-row items-center justify-center gap-1 sm:gap-3 md:gap-4 lg:gap-10'>
+        <div
+          aria-hidden='true'
+          className='absolute inset-0 mx-auto max-w-[100rem] pointer-events-none [@media(height<36rem)]:hidden'
+        >
+          {doodles.map((d) => (
+            <Sketch key={d.name} name={d.name} className={`absolute ${d.className}`} />
+          ))}
+        </div>
+
         <div className='relative text-center select-none'>
           <h2
             className={`${newsCycle.className} text-xl sm:text-2xl md:text-xl lg:text-2xl text-[#141111]/80 tracking-wide mb-1 sm:mb-2`}
