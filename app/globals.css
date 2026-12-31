@@ -3,11 +3,34 @@
 :root {
   --background: #DDC7A0;
   --foreground: #171717;
+
+  /*
+   * Site-wide sketch line weight. Every <Sketch> is sized so its strokes
+   * render at exactly this width (see app/ui/paper/sketch.tsx).
+   */
+  --ink-base: 0.9px;
+  --ink: var(--ink-base);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@media (width >= 40rem) { :root { --ink-base: 1px; } }
+@media (width >= 48rem) { :root { --ink-base: 1.1px; } }
+@media (width >= 64rem) { :root { --ink-base: 1.2px; } }
+@media (width >= 80rem) { :root { --ink-base: 1.3px; } }
+
+/* The scroll-free landing page also scales its line weight with height. */
+.home-ink {
+  --ink: min(var(--ink-base), 0.15dvh);
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Areas not painted yet during a fast scroll show the page color, not white. */
+html {
+  background: var(--background);
 }
 
 body {
@@ -22,100 +45,345 @@ h1, h2, h3, h4, h5, h6 {
 
 ::selection{
   background-color: rgba(235, 191, 4, 0.75);
-  /* color: #EDE8D0; */
 }
 
-/* Sketchbook Aesthetic Classes */
-.sketchy-border {
-  border: 2px solid #141111;
-  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+/*
+ * Scrapbook materials.
+ *
+ * These live in the components layer so Tailwind utilities (absolute,
+ * rotate-*, w-*) can override them. Unlayered CSS beats every utility in
+ * Tailwind v4, which is what pinned the home photo to the top-left.
+ *
+ * Stacking:
+ *   z-40  desktop nav (drawn on the page)
+ *   z-50  global PaperOverlay (grain for everything on the page)
+ *   z-60  .lifted objects: photos, stickers, cards, scraps (own texture)
+ *   z-70  mobile menu sheet (own texture), z-80 its toggle while open
+ * Don't put a z-index on page wrappers, or lifted objects get trapped
+ * beneath the overlay.
+ */
+@layer components {
+  /* Drawn directly on the page. */
+  .ink {
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .lifted {
+    position: relative;
+    z-index: 60;
+  }
+
+  .sketchy-border {
+    border: 2px solid #141111;
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+
+  /* ---- Paper ---------------------------------------------------- */
+
+  /*
+   * Rectangular sheets use box-shadow. A filter here (or backdrop-filter on
+   * the tape) puts every card through extra GPU passes, and fast scrolling
+   * then outruns painting. Only torn sheets need the filter, because their
+   * clip-path would cut a box-shadow off.
+   */
+  .paper-torn {
+    filter:
+      drop-shadow(1px 2px 1px rgb(65 43 22 / 0.14))
+      drop-shadow(5px 9px 10px rgb(65 43 22 / 0.16));
+  }
+
+  .paper-sheet {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--paper);
+    box-shadow:
+      1px 2px 2px rgb(65 43 22 / 0.14),
+      5px 9px 20px rgb(65 43 22 / 0.16);
+  }
+
+  .paper-index {
+    --paper: #F5EEDC;
+  }
+
+  .paper-lined {
+    --paper: #F3EBD7;
+    background-image:
+      linear-gradient(to right,
+        transparent 1.4rem,
+        rgb(196 74 64 / 0.45) 1.4rem,
+        rgb(196 74 64 / 0.45) calc(1.4rem + 1px),
+        transparent calc(1.4rem + 1px)),
+      repeating-linear-gradient(to bottom,
+        transparent 0 calc(1.35rem - 1px),
+        rgb(84 120 160 / 0.28) calc(1.35rem - 1px) 1.35rem);
+    background-position: 0 0, 0 0.5rem;
+  }
+
+  /* Same grid language as the mobile menu sheet. */
+  .paper-graph {
+    --paper: #E9E8E1;
+    background-image:
+      linear-gradient(to right, rgb(149 149 146 / 0.42) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(149 149 146 / 0.42) 1px, transparent 1px);
+    background-size: 14px 14px;
+    background-position: -1px -1px;
+  }
+
+  .paper-kraft {
+    --paper: #C8A97C;
+  }
+
+  /* Red header rule of an index card. */
+  .rule-red {
+    border-bottom: 1.5px solid rgb(196 74 64 / 0.5);
+  }
+
+  /* ---- Tape ----------------------------------------------------- */
+
+  .tape {
+    position: absolute;
+    z-index: 10;
+    width: 7.5rem;
+    height: 1.85rem;
+    background-color: var(--tape);
+    background-image: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.25),
+      rgb(255 255 255 / 0) 40%,
+      rgb(0 0 0 / 0.04)
+    );
+    pointer-events: none;
+    /* Torn ends */
+    clip-path: polygon(
+      2% 0, 98% 0, 100% 14%, 97.5% 30%, 100% 47%, 98% 63%, 100% 81%, 97% 100%,
+      3% 100%, 0 86%, 2.5% 68%, 0 52%, 2% 36%, 0 19%
+    );
+  }
+
+  .tape-clear   { --tape: rgb(255 255 255 / 0.42); }
+  .tape-mustard { --tape: rgb(233 196 106 / 0.62); }
+  .tape-sage    { --tape: rgb(158 178 137 / 0.62); }
+  .tape-rose    { --tape: rgb(222 160 145 / 0.62); }
+  .tape-blue    { --tape: rgb(150 182 206 / 0.62); }
+
+  @media (width < 40rem) {
+    .tape {
+      width: 5.25rem;
+      height: 1.4rem;
+    }
+    /* Keep corner tape inside the 16px phone gutter. */
+    .tape.tape-top-right { right: -0.75rem; }
+    .tape.tape-top-left { left: -0.75rem; }
+  }
+
+  .tape-top-center {
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  .tape-top-right {
+    top: -0.6rem;
+    right: -1.6rem;
+    transform: rotate(40deg);
+  }
+
+  .tape-top-left {
+    top: -0.6rem;
+    left: -1.6rem;
+    transform: rotate(-40deg);
+  }
+
+  /* ---- Photos --------------------------------------------------- */
+
+  .physical-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.7rem 0.7rem 1.25rem;
+    background: #ece2c6;
+    box-shadow: 7px 8px 0 rgba(65, 43, 22, 0.12), 12px 5px 16px rgba(65, 43, 22, 0.18);
+    isolation: isolate;
+  }
+
+  @media (width < 40rem) {
+    .physical-photo {
+      padding: 0.45rem 0.45rem 0.85rem;
+    }
+  }
+
+  .physical-photo::before,
+  .physical-photo::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .physical-photo::before {
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0 91%, #d8c99f 91% 96%, #f2e6c5 96%);
+    clip-path: polygon(100% 0, 100% 100%, 89% 100%, 95% 94%, 92% 90%, 100% 84%);
+    opacity: 0.9;
+  }
+
+  .physical-photo::after {
+    top: 1.1rem;
+    left: -1px;
+    width: 5px;
+    height: 22%;
+    background: #eee2bd;
+    clip-path: polygon(0 0, 100% 8%, 30% 47%, 100% 88%, 0 100%);
+  }
+
+  /* Age only the print itself, so attached stickers keep their colors. */
+  .physical-photo > img {
+    display: block;
+    position: relative;
+    z-index: 1;
+    filter: sepia(0.28) saturate(0.72) contrast(0.93);
+  }
+
+  /* ---- Stickers ------------------------------------------------- */
+  /* Die-cut paper: the pale margin follows the art's outline. */
+
+  .sticker {
+    --cut: 2.5px;
+    position: relative;
+    z-index: 60;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--sticker-size);
+    aspect-ratio: 1;
+    user-select: none;
+    filter:
+      drop-shadow(0.5px 1px 0.5px rgb(65 43 22 / 0.28))
+      drop-shadow(2px 4px 5px rgb(65 43 22 / 0.18));
+  }
+
+  .sticker-sm { --sticker-size: 2.75rem; --cut: 2px; }
+  .sticker-md { --sticker-size: 3.75rem; }
+  .sticker-lg { --sticker-size: 4.75rem; --cut: 3px; }
+
+  @media (width >= 40rem) {
+    .sticker-sm { --sticker-size: 3.25rem; }
+    .sticker-md { --sticker-size: 4.5rem; }
+    .sticker-lg { --sticker-size: 5.75rem; }
+  }
+
+  .sticker-cut {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter:
+      drop-shadow(var(--cut) 0 0 #FBF7EC)
+      drop-shadow(calc(var(--cut) * -1) 0 0 #FBF7EC)
+      drop-shadow(0 var(--cut) 0 #FBF7EC)
+      drop-shadow(0 calc(var(--cut) * -1) 0 #FBF7EC);
+  }
+
+  .sticker-cut img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Faint sheen, masked to the art so it never spills onto the page. */
+  .sticker-gloss {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      140deg,
+      rgb(255 255 255 / 0.3) 0%,
+      rgb(255 255 255 / 0) 34%,
+      rgb(255 255 255 / 0) 70%,
+      rgb(255 255 255 / 0.18) 100%
+    );
+    mix-blend-mode: soft-light;
+    mask: var(--art) center / contain no-repeat;
+  }
+
+  /* Stickers that are links peel up a little on hover. */
+  a > .sticker {
+    transition: translate 200ms ease, scale 200ms ease;
+  }
+
+  a:hover > .sticker,
+  a:focus-visible > .sticker {
+    translate: 0 -3px;
+    scale: 1.08;
+  }
+
+  .marker-highlight {
+    background: linear-gradient(
+      104deg,
+      rgba(0, 0, 0, 0) 0.9%,
+      rgba(235, 191, 4, 0.85) 2.4%,
+      rgba(235, 191, 4, 0.5) 5.8%,
+      rgba(235, 191, 4, 0.9) 93%,
+      rgba(235, 191, 4, 0.7) 96%,
+      rgba(0, 0, 0, 0) 98%
+    );
+    background-size: 100% 1.2em;
+    background-position: center 80%;
+    background-repeat: no-repeat;
+    padding: 0.1em 0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    border-radius: 0.8em 0.3em;
+    color: inherit;
+  }
 }
 
-.tape {
-  position: absolute;
-  width: 120px;
-  height: 30px;
-  background-color: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-  backdrop-filter: blur(2px);
-  border-radius: 2px;
-  z-index: 10;
+@media (prefers-reduced-motion: reduce) {
+  a > .sticker {
+    transition: none;
+  }
 }
 
-.tape-top-center {
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-3deg);
+/* Nav Underline Animation */
+.underline-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 650ms ease-in-out;
 }
 
-.tape-top-right {
-  top: -10px;
-  right: -10px;
-  transform: rotate(45deg);
+.underline-path-active {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 650ms ease-in-out;
 }
 
-.tape-top-left {
-  top: -10px;
-  left: -10px;
-  transform: rotate(-45deg);
+.group:hover .underline-path-hoverable,
+.group:focus-visible .underline-path-hoverable {
+  stroke-dashoffset: 0;
 }
 
-.physical-photo {
-  position: relative;
-  padding: 0.7rem 0.7rem 1.25rem;
-  background: #eee2bd;
-  filter: sepia(0.28) saturate(0.72) contrast(0.93);
-  box-shadow: 7px 8px 0 rgba(65, 43, 22, 0.12), 12px 5px 16px rgba(65, 43, 22, 0.18);
-  isolation: isolate;
+/* Sequential Underline 5 Stagger */
+.underline-seg-1,
+.underline-seg-2,
+.underline-seg-3 {
+  transition: stroke-dashoffset 260ms ease-in-out;
 }
 
-.physical-photo::before,
-.physical-photo::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
+.group:hover .underline-seg-1,
+.group:focus-visible .underline-seg-1 {
+  stroke-dashoffset: 0;
+  transition-delay: 0ms;
 }
 
-.physical-photo::before {
-  inset: 0;
-  background: linear-gradient(135deg, transparent 0 91%, #d8c99f 91% 96%, #f2e6c5 96%);
-  clip-path: polygon(100% 0, 100% 100%, 89% 100%, 95% 94%, 92% 90%, 100% 84%);
-  opacity: 0.9;
+.group:hover .underline-seg-2,
+.group:focus-visible .underline-seg-2 {
+  stroke-dashoffset: 0;
+  transition-delay: 200ms;
 }
 
-.physical-photo::after {
-  top: 1.1rem;
-  left: -1px;
-  width: 5px;
-  height: 22%;
-  background: #eee2bd;
-  clip-path: polygon(0 0, 100% 8%, 30% 47%, 100% 88%, 0 100%);
+.group:hover .underline-seg-3,
+.group:focus-visible .underline-seg-3 {
+  stroke-dashoffset: 0;
+  transition-delay: 400ms;
 }
-
-.physical-photo img {
-  display: block;
-  position: relative;
-  z-index: 1;
-}
-
-.marker-highlight {
-  background: linear-gradient(
-    104deg,
-    rgba(0, 0, 0, 0) 0.9%,
-    rgba(235, 191, 4, 0.85) 2.4%,
-    rgba(235, 191, 4, 0.5) 5.8%,
-    rgba(235, 191, 4, 0.9) 93%,
-    rgba(235, 191, 4, 0.7) 96%,
-    rgba(0, 0, 0, 0) 98%
-  );
-  background-size: 100% 1.2em;
-  background-position: center 80%;
-  background-repeat: no-repeat;
-  padding: 0.1em 0.2em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  border-radius: 0.8em 0.3em;
-  color: inherit;
-}
-
