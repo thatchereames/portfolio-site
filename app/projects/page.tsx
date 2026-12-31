@@ -42,7 +42,7 @@ const projects: Project[] = [
       'Hosted using AWS Amplify',
     ],
     photo: { src: '/portfolio.webp', alt: 'Portfolio Site Screenshot' },
-    sticker: 'rocket',
+    sticker: 'nib',
     tape: 'sage',
   },
 ];

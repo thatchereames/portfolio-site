@@ -66,28 +66,6 @@ export default function Contact() {
           <Sketch name='linkedin' className='-rotate-6' />
         </div>
       </div>
-
-      <p className='mt-16 sm:mt-20 text-sm text-[#141111]/60'>
-        Stickers:{' '}
-        <a
-          href='https://googlefonts.github.io/noto-emoji-animation/'
-          target='_blank'
-          rel='noreferrer'
-          className='underline hover:opacity-75'
-        >
-          Noto Emoji
-        </a>{' '}
-        by Google, licensed{' '}
-        <a
-          href='https://creativecommons.org/licenses/by/4.0/'
-          target='_blank'
-          rel='noreferrer'
-          className='underline hover:opacity-75'
-        >
-          CC BY 4.0
-        </a>
-        .
-      </p>
     </PageShell>
   );
 }

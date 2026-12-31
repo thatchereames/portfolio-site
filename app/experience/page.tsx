@@ -30,7 +30,7 @@ const experiences: ExperienceItem[] = [
     description:
       'Led a 5-person Agile team on a TypeScript educational fighting game across 3 sprints, 300+ commits, and 14+ stand-ups.',
     tools: [{ name: 'triton', alt: 'UCSD Triton' }],
-    sticker: 'handshake',
+    sticker: 'compass',
     tape: 'clear',
   },
   {

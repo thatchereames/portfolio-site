@@ -2,31 +2,28 @@ import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
 /*
- * Die-cut vinyl stickers with animated art.
+ * Die-cut stickers in the style of old field-guide and luggage labels:
+ * dark linework over flat, muted inks that match the tape colors.
  *
- * Art: Google Noto Emoji, CC BY 4.0
- * (https://googlefonts.github.io/noto-emoji-animation/), self-hosted in
- * public/stickers by scripts/fetch-stickers.mjs. Stickers are static: only
- * the first frame of each animation is kept.
+ * Art lives in public/stickers/<name>.svg. Every file shares a 96-unit
+ * viewBox, a 2.6 outline and the same palette; keep to those when adding one.
  *
  * Stickers never carry hand-drawn sketches: ink only goes on the page.
  */
 export const STICKERS = {
-  wave: 'Waving hand',
   gradcap: 'Graduation cap',
   laptop: 'Laptop',
-  rocket: 'Rocket',
-  coffee: 'Hot coffee',
-  eagle: 'Eagle',
-  brain: 'Brain',
+  coffee: 'Mug of coffee',
+  eagle: 'Bald eagle',
+  network: 'Neural network diagram',
   books: 'Stack of books',
   bulb: 'Light bulb',
-  chart: 'Chart trending up',
-  handshake: 'Handshake',
-  letter: 'Love letter',
-  camping: 'Tent at a campsite',
+  chart: 'Bar chart report',
+  compass: 'Compass',
+  letter: 'Sealed letter',
+  camping: 'Tent among pine trees',
   trophy: 'Trophy',
-  star: 'Star',
+  nib: 'Fountain pen nib',
 } as const;
 
 export type StickerName = keyof typeof STICKERS;
@@ -44,7 +41,7 @@ export function Sticker({
   /** Hide from assistive tech when the sticker only repeats nearby text. */
   decorative?: boolean;
 }) {
-  const src = `/stickers/${name}.webp`;
+  const src = `/stickers/${name}.svg`;
 
   return (
     <span

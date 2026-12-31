@@ -234,7 +234,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   /* ---- Stickers ------------------------------------------------- */
-  /* Die-cut vinyl: the white margin follows the art's outline. */
+  /* Die-cut paper: the pale margin follows the art's outline. */
 
   .sticker {
     --cut: 2.5px;
@@ -278,14 +278,14 @@ h1, h2, h3, h4, h5, h6 {
     pointer-events: none;
   }
 
-  /* Vinyl gloss, masked to the art so it never spills onto the page. */
+  /* Faint sheen, masked to the art so it never spills onto the page. */
   .sticker-gloss {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: linear-gradient(
       140deg,
-      rgb(255 255 255 / 0.55) 0%,
+      rgb(255 255 255 / 0.3) 0%,
       rgb(255 255 255 / 0) 34%,
       rgb(255 255 255 / 0) 70%,
       rgb(255 255 255 / 0.18) 100%

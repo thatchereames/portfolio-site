@@ -56,10 +56,10 @@ export default function About() {
           </ul>
         </div>
 
-        {/* Interests: brain sticker beside the text, Quikturn drawn below */}
+        {/* Interests: network sticker beside the text, Quikturn drawn below */}
         <div className='flow-root'>
           <div className='flex justify-center sm:block sm:float-left sm:mr-7 mb-5 sm:mb-1 sm:mt-1'>
-            <Sticker name='brain' size='lg' className='-rotate-6' />
+            <Sticker name='network' size='lg' className='-rotate-6' />
           </div>
           <p>
             Currently I&apos;m interested in furthering my knowledge of data storage and process, <span className='marker-highlight'>interpretable machine learning</span> and the education of computer science. I am obtaining this knowledge through my university courses, fall internship at Quikturn, and some independent reading.

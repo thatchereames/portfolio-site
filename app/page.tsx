@@ -23,9 +23,8 @@ export default function Home() {
       <section className='min-h-0 flex flex-col-reverse md:flex-row items-center justify-center gap-1 sm:gap-3 md:gap-4 lg:gap-10'>
         <div className='relative text-center select-none'>
           <h2
-            className={`${newsCycle.className} flex items-center justify-center gap-2 text-xl sm:text-2xl md:text-xl lg:text-2xl text-[#141111]/80 tracking-wide mb-1 sm:mb-2`}
+            className={`${newsCycle.className} text-xl sm:text-2xl md:text-xl lg:text-2xl text-[#141111]/80 tracking-wide mb-1 sm:mb-2`}
           >
-            <Sticker name='wave' size='sm' decorative className='-rotate-12' />
             hi, my name is
           </h2>
           <h1
@@ -33,12 +32,6 @@ export default function Home() {
           >
             Thatcher Eames
           </h1>
-          <Sticker
-            name='star'
-            size='sm'
-            decorative
-            className='absolute -right-3 -bottom-4 sm:-right-8 md:-right-10 rotate-12'
-          />
         </div>
 
         <Image
