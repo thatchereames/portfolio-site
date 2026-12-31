@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { playfair, newsCycle } from '@/app/ui/fonts';
 import './globals.css';
 import { Nav, MobileNav } from './ui/navigation/nav';
-import PaperOverlay from './ui/navigation/overlay';
 
 export const metadata: Metadata = {
   title: "Thatcher's Portfolio",
