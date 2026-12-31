@@ -74,7 +74,7 @@ export function Paper({
     : undefined;
 
   return (
-    <Tag className={`paper lifted ${className}`}>
+    <Tag className={`paper ${torn ? 'paper-torn' : ''} lifted ${className}`}>
       <div className={`paper-sheet paper-${variant} ${sheetClassName}`} style={style}>
         {children}
         <Texture variant='paper' />

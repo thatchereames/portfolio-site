@@ -18,7 +18,7 @@ import { Paper, Photo, Sticker, Tape } from '@/app/ui/paper/materials';
  */
 // Positions are relative to the name + portrait row.
 const doodles: { name: SketchName; className: string }[] = [
-  { name: 'integral', className: 'hidden md:block left-[2%] top-[8%] xl:left-[4%] xl:top-[5%] -rotate-6' },
+  { name: 'integral', className: 'left-[2%] top-[8%] xl:left-[4%] xl:top-[5%] -rotate-6' },
   { name: 'tree', className: 'hidden lg:block left-0 xl:left-[3%] top-[62%] rotate-3' },
   { name: 'shoe', className: 'hidden md:block [@media(height<42rem)]:hidden left-[30%] lg:left-[42%] bottom-[6%] lg:bottom-[12%] xl:bottom-[5%] -rotate-6' },
   { name: 'python', className: 'right-0 top-[28%] md:hidden lg:block lg:top-[32%] xl:right-[3%] xl:top-[27%] -rotate-6' },
